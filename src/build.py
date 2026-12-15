@@ -6,6 +6,7 @@ import json, os, sys, html
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(__file__))
 from strings_v6 import LANGS
+from strings_cookies import CK
 from strings_galeria import OBRAS, UI as GAL_UI
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -242,6 +243,19 @@ def gallery(r, code, t):
     return sec, lb
 
 
+
+def cookie_banner(r, code):
+    c = CK[code]
+    return f'''<aside class="ck" role="region" aria-label="{e(c['label'])}" hidden data-ck>
+  <p class="eyebrow ck__eyebrow">{e(c['eyebrow'])}</p>
+  <p class="ck__text">{e(c['text'])}</p>
+  <div class="ck__actions">
+    <button class="btn btn--orange ck__ok" type="button" data-ck-ok>{e(c['ok'])}</button>
+    <a class="ck__more" href="{r}{PATHS[code]}privacidade.html">{e(c['more'])}</a>
+  </div>
+</aside>'''
+
+
 def page(code, path, t):
     r = '../' if path else ''
     wa_pt, wa_es = PHONE_PT[0], PHONE_ES[0]
@@ -461,6 +475,7 @@ def page(code, path, t):
 
 </main>
 {footer(t, r, code)}
+{cookie_banner(r, code)}
 <script src="{r}assets/v6.js" defer></script>
 </body>
 </html>
@@ -471,6 +486,7 @@ def privacy(code, path, t):
     r = '../' if path else ''
     home = f'{r}{path}index.html'
     body = ''.join(f'<p>{e(p)}</p>' for p in t['pv_body'])
+    body += f'<p>{e(CK[code]["pv_note"])}</p>'
     return f'''<!doctype html>
 <html lang="{t['lang']}">
 <head>
@@ -498,6 +514,7 @@ def privacy(code, path, t):
   </section>
 </main>
 {footer(t, r, code)}
+{cookie_banner(r, code)}
 <script src="{r}assets/v6.js" defer></script>
 </body>
 </html>

@@ -206,3 +206,17 @@
     if (Math.abs(dx) > 45) show(cur + (dx < 0 ? 1 : -1));
   });
 })();
+
+/* Aviso de cookies: só informativo; guarda no localStorage que foi fechado */
+(function () {
+  var box = document.querySelector('[data-ck]'), KEY = 'stmetal-aviso-cookies';
+  if (!box) return;
+  try { if (localStorage.getItem(KEY)) return; } catch (err) {}
+  box.hidden = false;
+  requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('is-in'); }); });
+  box.querySelector('[data-ck-ok]').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, '1'); } catch (err) {}
+    box.classList.remove('is-in');
+    setTimeout(function () { box.hidden = true; }, 400);
+  });
+})();
