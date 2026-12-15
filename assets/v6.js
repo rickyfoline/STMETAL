@@ -125,3 +125,84 @@
     });
   }
 })();
+
+
+/* Obras em imagens: filtro por área e visualizador de fotos e vídeos */
+(function () {
+  var d = document;
+  var chips = [].slice.call(d.querySelectorAll('.gal__chip'));
+  var cards = [].slice.call(d.querySelectorAll('.gal__card'));
+  function filter(a) {
+    a = String(a);
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.filter === a); });
+    cards.forEach(function (c) { c.hidden = a !== '0' && c.dataset.area !== a; if (!c.hidden) c.classList.add('is-in'); });
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { filter(c.dataset.filter); }); });
+  d.querySelectorAll('[data-filter-go]').forEach(function (a) {
+    a.addEventListener('click', function () { filter(a.dataset.filterGo); });
+  });
+
+  var lb = d.querySelector('[data-lb]');
+  if (!lb || typeof lb.showModal !== 'function') return;
+  var stage = lb.querySelector('[data-lb-stage]'), title = lb.querySelector('[data-lb-title]'),
+      count = lb.querySelector('[data-lb-count]'), thumbs = lb.querySelector('[data-lb-thumbs]'),
+      of = lb.dataset.of, items = [], cur = 0, opener = null, base = '';
+  var play = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>';
+
+  function show(i) {
+    cur = (i + items.length) % items.length;
+    var m = items[cur], el;
+    title.textContent = m.c || base;
+    stage.querySelectorAll('video').forEach(function (v) { v.pause(); });
+    stage.innerHTML = '';
+    if (m.t === 'v') {
+      el = d.createElement('video');
+      el.src = m.src; el.poster = m.poster; el.controls = true; el.playsInline = true;
+      el.muted = true; el.loop = true; el.autoplay = true; el.preload = 'metadata';
+    } else {
+      el = d.createElement('img');
+      el.src = m.src; el.srcset = m.set; el.sizes = '100vw'; el.alt = title.textContent + ' (' + (cur + 1) + ')';
+    }
+    el.width = m.w; el.height = m.h;
+    stage.appendChild(el);
+    count.textContent = (cur + 1) + ' ' + of + ' ' + items.length;
+    [].forEach.call(thumbs.children, function (b, k) { b.setAttribute('aria-current', k === cur); if (k === cur) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+    var nx = items[(cur + 1) % items.length];
+    if (nx && nx.t === 'i') { var pre = new Image(); pre.srcset = nx.set; pre.sizes = '100vw'; }
+  }
+
+  function open(btn) {
+    items = JSON.parse(btn.dataset.gal); opener = btn;
+    base = btn.dataset.title; title.textContent = base;
+    thumbs.innerHTML = '';
+    items.forEach(function (m, k) {
+      var b = d.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', (k + 1) + ' ' + of + ' ' + items.length);
+      var im = d.createElement('img'); im.src = m.t === 'v' ? m.poster : m.set.split(', ')[0].split(' ')[0]; im.alt = ''; im.loading = 'lazy';
+      b.appendChild(im); if (m.t === 'v') b.insertAdjacentHTML('beforeend', play);
+      b.addEventListener('click', function () { show(k); });
+      thumbs.appendChild(b);
+    });
+    var many = items.length > 1;
+    lb.querySelector('[data-lb-prev]').hidden = !many; lb.querySelector('[data-lb-next]').hidden = !many;
+    lb.showModal(); d.body.style.overflow = 'hidden';
+    show(0);
+  }
+
+  d.querySelectorAll('.gal__open').forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
+  lb.querySelector('[data-lb-close]').addEventListener('click', function () { lb.close(); });
+  lb.querySelector('[data-lb-prev]').addEventListener('click', function () { show(cur - 1); });
+  lb.querySelector('[data-lb-next]').addEventListener('click', function () { show(cur + 1); });
+  lb.addEventListener('close', function () { stage.innerHTML = ''; d.body.style.overflow = ''; if (opener) opener.focus(); });
+  lb.addEventListener('click', function (ev) { if (ev.target === stage) lb.close(); });
+  lb.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowLeft') show(cur - 1);
+    else if (ev.key === 'ArrowRight') show(cur + 1);
+  });
+  var x0 = null;
+  stage.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', function (ev) {
+    if (x0 === null) return;
+    var dx = ev.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 45) show(cur + (dx < 0 ? 1 : -1));
+  });
+})();

@@ -1,18 +1,19 @@
 # -*- coding: utf-8 -*-
-"""Gera o site STMetal v6 (adaptado à referência do cliente): index.html + en/ es/ it/, privacidade, sitemap, robots.
+"""Gera o site STMetal v6 (adaptado à referência do cliente): index.html + en/ es/ it/ fr/, privacidade, sitemap, robots.
 Textos em strings_v6.py. Correr na pasta do site:  python3 src/build.py
 """
 import json, os, sys, html
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(__file__))
 from strings_v6 import LANGS
+from strings_galeria import OBRAS, UI as GAL_UI
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIZES = json.load(open(os.path.join(ROOT, 'assets/img/sizes.json')))
 SIZES.update({'stock-hall': [1600, 1063], 'stock-steelworks': [1600, 1067], 'stock-welders': [1600, 900]})
 PHONE_PT = ('351931122712', '+351 931 122 712')
 PHONE_ES = ('34685328793', '+34 685 328 793')
-EMAIL = 'stmetal.servicos@gmail.com'
+EMAIL = 'info@stmetal.pt'
 LINKEDIN = 'https://www.linkedin.com/in/stmetal-solucoes-industriais/'
 INSTAGRAM = 'https://www.instagram.com/stmetal.servicos/'
 ADDRESS = 'R. do Cruzeiro, UBR, Portuguinho, Lt 13, 2.º Dto — 2400-441 Leiria, Portugal'
@@ -21,7 +22,7 @@ COMPLAINTS = 'https://www.livroreclamacoes.pt/'
 # Quando houver NIF, escreva aqui (ex.: '512345678') e corra o build de novo. Vazio = a linha não aparece.
 NIF = ''
 # Quando o domínio estiver escolhido, preencha aqui (ex.: 'https://stmetal.pt') e corra o build de novo:
-DOMAIN = ''
+DOMAIN = 'https://stmetal.pt'
 CLIENTS = ['CAMETO', 'NEGRATIN', 'AJS', 'CO.GET']
 
 e = html.escape
@@ -48,6 +49,7 @@ FLAGS = {
     'pt': '<svg viewBox="0 0 30 20" class="flag" aria-hidden="true"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="3.6" fill="#ffe900"/></svg>',
     'en': '<svg viewBox="0 0 30 20" class="flag" aria-hidden="true"><rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/></svg>',
     'es': '<svg viewBox="0 0 30 20" class="flag" aria-hidden="true"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg>',
+    'fr': '<svg viewBox="0 0 30 20" class="flag" aria-hidden="true"><rect width="10" height="20" fill="#002395"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ed2939"/></svg>',
     'it': '<svg viewBox="0 0 30 20" class="flag" aria-hidden="true"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg>',
 }
 
@@ -109,7 +111,7 @@ def header(t, r, code, home_page=True):
     home = f'{r}{PATHS[code]}index.html'
     return f'''<header class="hdr" data-hdr>
   <div class="wrap hdr__in">
-    <a class="logo" href="{home}" aria-label="STMetal"><img src="{r}assets/img/logo-stmetal-240.png" width="240" height="74" alt="STMetal"></a>
+    <a class="logo" href="{home}" aria-label="STMetal"><img src="{r}assets/img/logo-stmetal-fundo-escuro.svg" width="822" height="219" alt="STMetal"></a>
     <nav class="nav" id="nav" aria-label="{e(t['menu'])}">
       <ul>{links}</ul>
       <a class="btn btn--orange nav__cta" href="{pre}#orcamento">{e(t['cta'])}</a>
@@ -140,6 +142,106 @@ def eyebrow(s, cls=''):
     return f'<p class="eyebrow{(" " + cls) if cls else ""}" data-r>{e(s)}</p>'
 
 
+GAL_PATH = os.path.join(ROOT, 'assets/obras/obras.json')
+GAL = json.load(open(GAL_PATH)) if os.path.exists(GAL_PATH) else {}
+PLAY = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>'
+XIC = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.8"/></svg>'
+PREV = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+NEXT = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+
+
+def gal_count(n, pair):
+    return f'{n} {pair[0] if n == 1 else pair[1]}'
+
+
+def gal_area_counts():
+    c = {}
+    for slug, a, _ in OBRAS:
+        if slug in GAL:
+            c[a] = c.get(a, 0) + 1
+    return c
+
+
+def obra_media(r, slug, cap=''):
+    m = GAL[slug]; d = f'{r}assets/obras/{slug}/'; out = []
+    for base, w, h, ws in m['img']:
+        out.append({'t': 'i', 'src': f'{d}{base}-{ws[-1]}.webp', 'set': ', '.join(f'{d}{base}-{x}.webp {x}w' for x in ws), 'w': w, 'h': h, 'c': cap})
+    for f, w, h, poster in m['vid']:
+        out.append({'t': 'v', 'src': d + f, 'poster': d + poster, 'w': w, 'h': h, 'c': cap})
+    return out
+
+
+def area_obras(r, code, a, area_title):
+    """Obras (pastas de CARDs Inserts) de uma área: lista dentro do card de competência."""
+    u = GAL_UI[code]
+    obras = [o for o in OBRAS if o[1] == a and o[0] in GAL]
+    if not obras:
+        return '', ''
+    allm, rows = [], []
+    for slug, _, tx in obras:
+        title, place = tx[code]
+        md = obra_media(r, slug, title)
+        allm += md
+        m = GAL[slug]
+        cb, cw, ch, cws = m['img'][m.get('cover', 0)]
+        thumb = f'<img src="{r}assets/obras/{slug}/{cb}-{cws[0]}.webp" width="{cw}" height="{ch}" alt="" loading="lazy" decoding="async">'
+        nv = len(m['vid'])
+        meta = ([place] if place else []) + [gal_count(len(m['img']), u['photos'])] + ([gal_count(nv, u['videos'])] if nv else [])
+        data = e(json.dumps(md, ensure_ascii=False, separators=(',', ':')))
+        rows.append(f'<li><button type="button" class="gal__open card__obra" data-gal="{data}" data-title="{e(title)}" aria-label="{e(u["open"])} {e(title)}">'
+                    f'<span class="card__obra-img">{thumb}{PLAY if nv else ""}</span>'
+                    f'<span class="card__obra-tx"><b>{e(title)}</b><span class="mono">{" · ".join(e(x) for x in meta)}</span></span></button></li>')
+    ni = sum(1 for x in allm if x['t'] == 'i'); nv = len(allm) - ni
+    badge = gal_count(ni, u['photos']) + (f' · {gal_count(nv, u["videos"])}' if nv else '')
+    data = e(json.dumps(allm, ensure_ascii=False, separators=(',', ':')))
+    opener = (f'<button type="button" class="gal__open card__play" data-gal="{data}" data-title="{e(area_title)}" '
+              f'aria-label="{e(u["open"])} {e(area_title)}"><span class="card__badge mono">{PLAY}{badge}</span></button>')
+    block = (f'<div class="card__obras"><p class="card__obras-h mono">{e(u["see"])} ({len(obras)})</p>'
+             f'<ul>{"".join(rows)}</ul></div>')
+    return opener, block
+
+
+def gallery(r, code, t):
+    """Mostruário: obras das pastas de CARDs Inserts que não correspondem diretamente a um card de competência (área 0).
+    Devolve (secção, visualizador)."""
+    u = GAL_UI[code]
+    obras = [o for o in OBRAS if o[1] == 0 and o[0] in GAL]
+    sizes = '(min-width: 1000px) 400px, (min-width: 640px) 50vw, 100vw'
+    cards = []
+    for slug, a, tx in obras:
+        title, place = tx[code]
+        m = GAL[slug]
+        d = f'{r}assets/obras/{slug}/'
+        media = obra_media(r, slug)
+        cb, cw, ch, cws = m['img'][m.get('cover', 0)]
+        cover_set = ', '.join(f'{d}{cb}-{x}.webp {x}w' for x in cws)
+        cover = (f'<img src="{d}{cb}-{cws[0]}.webp" srcset="{cover_set}" sizes="{sizes}" '
+                 f'width="{cw}" height="{ch}" alt="" loading="lazy" decoding="async">')
+        nv = len(m['vid'])
+        counts = gal_count(len(m['img']), u['photos']) + (f' · {gal_count(nv, u["videos"])}' if nv else '')
+        data = e(json.dumps(media, ensure_ascii=False, separators=(',', ':')))
+        cards.append(
+            f'<li class="gal__card" data-r>'
+            f'<button type="button" class="gal__open" data-gal="{data}" data-title="{e(title)}" aria-label="{e(u["open"])} {e(title)}">'
+            f'<span class="gal__img">{cover}<span class="card__badge mono">{PLAY}{counts}</span></span></button>'
+            f'<div class="gal__body"><h4>{e(title)}</h4>'
+            + (f'<p class="mono gal__meta">{e(place)}</p>' if place else '') + '</div></li>')
+    sec = ''
+    if cards:
+        sec = (f'<section class="sec sec--navy showcase" id="mostruario">\n    <div class="wrap">\n'
+               f'      <div class="sec__head">\n        <div>{eyebrow(u["oe"])}<h2 class="h2" data-r>{e(u["oh"])}</h2></div>\n'
+               f'        <p class="muted" data-r>{e(u["op"])}</p>\n      </div>\n'
+               f'      <ul class="gal__grid">{"".join(cards)}</ul>\n    </div>\n  </section>')
+    lb = (f'<dialog class="lb" data-lb aria-label="{e(u["h"])}" data-of="{e(u["of"])}">'
+          f'<div class="lb__top"><p class="lb__title" data-lb-title></p><p class="mono lb__count" data-lb-count></p>'
+          f'<button type="button" class="lb__x" data-lb-close aria-label="{e(u["close"])}">{XIC}</button></div>'
+          f'<div class="lb__stage" data-lb-stage></div>'
+          f'<button type="button" class="lb__nav lb__nav--prev" data-lb-prev aria-label="{e(u["prev"])}">{PREV}</button>'
+          f'<button type="button" class="lb__nav lb__nav--next" data-lb-next aria-label="{e(u["next"])}">{NEXT}</button>'
+          f'<div class="lb__thumbs" data-lb-thumbs></div></dialog>')
+    return sec, lb
+
+
 def page(code, path, t):
     r = '../' if path else ''
     wa_pt, wa_es = PHONE_PT[0], PHONE_ES[0]
@@ -149,12 +251,14 @@ def page(code, path, t):
     stats = ''.join(f'<li data-r><b data-count="{n}">{n}</b><span>{e(l)}</span></li>' for n, l in t['stats'])
     boxes = ''.join(f'<li data-r><h3>{e(a)}</h3><p>{e(b)}</p></li>' for a, b in t['about_boxes'])
 
+    gal_sec, gal_lb = gallery(r, code, t)
     cards = []
     for i, (im, title, intro, rows, alt) in enumerate(t['skills'], 1):
         lis = ''.join(f'<li><b>{e(b)}</b>{(" " + e(x)) if x else ""}</li>' for b, x in rows)
-        cards.append(f'''<li class="card" data-r>
-        <figure class="card__img">{img(r, im, alt, '(min-width: 1000px) 400px, (min-width: 640px) 50vw, 100vw')}</figure>
-        <div class="card__body"><p class="card__n mono">{i:02d}</p><h3>{e(title)}</h3><p>{e(intro)}</p><ul>{lis}</ul></div>
+        opener, obras_html = area_obras(r, code, i, title)
+        cards.append(f'''<li class="card" id="area-{i}" data-r>
+        <figure class="card__img">{img(r, im, alt, '(min-width: 1000px) 400px, (min-width: 640px) 50vw, 100vw')}{opener}</figure>
+        <div class="card__body"><p class="card__n mono">{i:02d}</p><h3>{e(title)}</h3><p>{e(intro)}</p><ul>{lis}</ul>{obras_html}</div>
       </li>''')
     cards.append(f'''<li class="card card--cta" data-r><a href="#orcamento"><span class="mono">{e(t['skills_cta_eyebrow'])}</span><b>{e(t['skills_cta'])} <i aria-hidden="true">→</i></b></a></li>''')
 
@@ -248,6 +352,8 @@ def page(code, path, t):
     </div>
   </section>
 
+  {gal_sec}
+
   <section class="sec sec--cream prin">
     <div class="wrap split">
       <div>{eyebrow(t['prin_eyebrow'])}<h2 class="h2" data-r>{e(t['prin_h2'])}</h2><p class="muted" data-r>{e(t['prin_p'])}</p></div>
@@ -262,6 +368,7 @@ def page(code, path, t):
         <p class="muted" data-r>{e(t['work_p'])}</p>
       </div>
       <div class="obras">{''.join(work)}</div>
+      {gal_lb}
       <div class="clients">
         <div class="clients__head"><h3 data-r>{e(t['clients_h'])}</h3><p class="muted" data-r>{e(t['clients_p'])}</p></div>
         <ul class="clients__list">{clients}</ul>
@@ -406,6 +513,8 @@ def main():
     base = DOMAIN or ''
     urls = ''.join(f'  <url><loc>{base}/{p}</loc></url>\n' for _, p, _ in LANGS)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    if DOMAIN:
+        open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
     print('ok')
 
 

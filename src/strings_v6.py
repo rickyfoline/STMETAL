@@ -474,4 +474,6 @@ for new, old in ((PT, P5), (EN, E5), (ES, S5), (IT, I5)):
         if k in old:
             new[k] = old[k]
 
-LANGS = [('pt', '', PT), ('en', 'en/', EN), ('es', 'es/', ES), ('it', 'it/', IT)]
+from strings_fr import FR
+
+LANGS = [('pt', '', PT), ('en', 'en/', EN), ('es', 'es/', ES), ('it', 'it/', IT), ('fr', 'fr/', FR)]
