@@ -21,7 +21,8 @@ ADDRESS = 'R. do Cruzeiro, UBR, Portuguinho, Lt 13, 2.º Dto — 2400-441 Leiria
 MAP = 'https://www.openstreetmap.org/search?query=Rua%20do%20Cruzeiro%20Portuguinho%20Leiria'
 COMPLAINTS = 'https://www.livroreclamacoes.pt/'
 # Quando houver NIF, escreva aqui (ex.: '512345678') e corra o build de novo. Vazio = a linha não aparece.
-NIF = ''
+NIF = '518 095 819'
+LEGAL_NAME = 'SUBSTANTIVA TANGENTE METALOMECANICA UNIP.LDA'
 # Quando o domínio estiver escolhido, preencha aqui (ex.: 'https://stmetal.pt') e corra o build de novo:
 DOMAIN = 'https://stmetal.pt'
 CLIENTS = ['CAMETO', 'NEGRATIN', 'AJS', 'CO.GET', 'GTG INGENIEROS']
@@ -139,7 +140,7 @@ def header(t, r, code, home_page=True):
 
 def footer(t, r, code):
     home = f'{r}{PATHS[code]}'
-    nif = f'<li>NIF {NIF}</li>' if NIF else ''
+    nif = f'<li>{e(LEGAL_NAME)} · NIF {NIF}</li>' if NIF else ''
     return f'''<footer class="ftr">
   <div class="wrap">
     <p class="mono ftr__label">{e(t['ft_legal'])}</p>
