@@ -826,6 +826,15 @@
  "comp-tubagem": {
   "img": [
    [
+    "comp-tubagem-00",
+    1600,
+    1200,
+    [
+     640,
+     1600
+    ]
+   ],
+   [
     "comp-tubagem-01",
     1599,
     899,
@@ -934,6 +943,15 @@
  },
  "comp-materiais": {
   "img": [
+   [
+    "comp-materiais-00",
+    1200,
+    1600,
+    [
+     640,
+     1200
+    ]
+   ],
    [
     "comp-materiais-01",
     1200,
@@ -1067,6 +1085,15 @@
  "comp-soldadura": {
   "img": [
    [
+    "comp-soldadura-00",
+    1200,
+    1600,
+    [
+     640,
+     1200
+    ]
+   ],
+   [
     "comp-soldadura-01",
     739,
     1436,
@@ -1163,6 +1190,15 @@
  },
  "comp-prefabrico": {
   "img": [
+   [
+    "comp-prefabrico-00",
+    1200,
+    1600,
+    [
+     640,
+     1200
+    ]
+   ],
    [
     "comp-prefabrico-01",
     1200,
@@ -1287,6 +1323,15 @@
  "comp-caldeiraria": {
   "img": [
    [
+    "comp-caldeiraria-00",
+    1600,
+    1200,
+    [
+     640,
+     1600
+    ]
+   ],
+   [
     "comp-caldeiraria-01",
     1200,
     1600,
@@ -1374,6 +1419,15 @@
  "comp-estruturas": {
   "img": [
    [
+    "comp-estruturas-00",
+    1600,
+    1200,
+    [
+     640,
+     1600
+    ]
+   ],
+   [
     "comp-estruturas-01",
     1600,
     1200,
@@ -1451,6 +1505,15 @@
  },
  "comp-montagem": {
   "img": [
+   [
+    "comp-montagem-00",
+    1600,
+    1200,
+    [
+     640,
+     1600
+    ]
+   ],
    [
     "comp-montagem-01",
     1200,
