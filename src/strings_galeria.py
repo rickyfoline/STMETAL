@@ -4,6 +4,7 @@
 Cada obra liga-se a uma das 7 áreas de competência (índice 1–7, pela ordem de skills em strings_v6.py):
   1 Tubagem industrial · 2 Materiais especiais · 3 Soldadura qualificada · 4 Pré-fabrico de tubagem
   5 Caldeiraria · 6 Estruturas metálicas · 7 Montagem industrial
+Área 0 = secção "Outras soluções industriais" (mostruário) · Área -1 = guardada, não aparece no site.
 Para mudar a área de uma obra, troque o número e corra o build de novo.
 Os ficheiros estão em assets/obras/<slug>/ e a lista em assets/obras/manifest.json.
 """
@@ -18,56 +19,56 @@ OBRAS = [
     ('comp-caldeiraria', 5, None),
     ('comp-estruturas', 6, None),
     ('comp-montagem', 7, None),
-    ('refinaria-oleo', 0, {
+    ('refinaria-oleo', -1, {
         'pt': ('Refinaria de óleo animal', ''),
         'en': ('Animal oil refinery', ''),
         'es': ('Refinería de aceite animal', ''),
         'it': ('Raffineria di olio animale', ''),
         'fr': ('Raffinerie d’huile animale', ''),
     }),
-    ('lacteo-catalunha', 0, {
+    ('lacteo-catalunha', -1, {
         'pt': ('Matriz de válvulas para a indústria láctea', 'Catalunha, Espanha'),
         'en': ('Valve matrix for a dairy plant', 'Catalonia, Spain'),
         'es': ('Matriz de válvulas para la industria láctea', 'Cataluña, España'),
         'it': ('Matrice valvole per un caseificio', 'Catalogna, Spagna'),
         'fr': ('Matrice de vannes pour une laiterie', 'Catalogne, Espagne'),
     }),
-    ('lacteo-galicia', 0, {
+    ('lacteo-galicia', -1, {
         'pt': ('Linhas de processo para fábrica de lacticínios', 'Galiza, Espanha'),
         'en': ('Process lines for a dairy plant', 'Galicia, Spain'),
         'es': ('Líneas de proceso para una planta láctea', 'Galicia, España'),
         'it': ('Linee di processo per un caseificio', 'Galizia, Spagna'),
         'fr': ('Lignes de process pour une laiterie', 'Galice, Espagne'),
     }),
-    ('materiais-especiais', 0, {
+    ('materiais-especiais', -1, {
         'pt': ('Materiais especiais P11 e P91', ''),
         'en': ('Special materials P11 and P91', ''),
         'es': ('Materiales especiales P11 y P91', ''),
         'it': ('Materiali speciali P11 e P91', ''),
         'fr': ('Matériaux spéciaux P11 et P91', ''),
     }),
-    ('alta-pressao-italia', 0, {
+    ('alta-pressao-italia', -1, {
         'pt': ('Tubagem de alta pressão', 'Itália'),
         'en': ('High-pressure piping', 'Italy'),
         'es': ('Tubería de alta presión', 'Italia'),
         'it': ('Tubazioni ad alta pressione', 'Italia'),
         'fr': ('Tuyauterie haute pression', 'Italie'),
     }),
-    ('skid-glicol', 0, {
+    ('skid-glicol', -1, {
         'pt': ('Skid e linhas de glicol', 'França'),
         'en': ('Glycol skid and lines', 'France'),
         'es': ('Skid y líneas de glicol', 'Francia'),
         'it': ('Skid e linee di glicole', 'Francia'),
         'fr': ('Skid et lignes de glycol', 'France'),
     }),
-    ('filtros-aspiracao', 0, {
+    ('filtros-aspiracao', -1, {
         'pt': ('Tubagens de filtros de aspiração', 'Unidade zootécnica'),
         'en': ('Suction filter piping', 'Livestock by-products plant'),
         'es': ('Tuberías de filtros de aspiración', 'Planta zootécnica'),
         'it': ('Tubazioni per filtri di aspirazione', 'Impianto zootecnico'),
         'fr': ('Tuyauteries de filtres d’aspiration', 'Unité zootechnique'),
     }),
-    ('tanque-cervejaria', 0, {
+    ('tanque-cervejaria', -1, {
         'pt': ('Tanque para cervejaria', ''),
         'en': ('Brewery tank', ''),
         'es': ('Tanque para cervecería', ''),
