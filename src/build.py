@@ -299,10 +299,9 @@ def page(code, path, t):
 
     work = []
     for i, (im, country, name, tags, desc, alt) in enumerate(t['work']):
-        # 2 obras em destaque + as restantes em linha de 3 (ou 2, se forem só 4)
-        n_small = len(t['work']) - 2
-        kind = ['wide', 'wide wide--rev'][i] if i < 2 else ('third' if n_small >= 3 else 'half')
-        sizes = '(min-width: 1000px) 760px, 100vw' if i < 2 else ('(min-width: 1000px) 400px, 100vw' if kind == 'third' else '(min-width: 1000px) 620px, 100vw')
+        # todas iguais, em linhas de 3 (foto 4:3); no telemóvel, uma por linha
+        kind = 'third'
+        sizes = '(min-width: 1000px) 400px, (min-width: 721px) 33vw, 100vw'
         work.append(f'''<article class="obra obra--{kind}" data-r>
         <figure class="obra__img">{img(r, im, alt, sizes)}</figure>
         <div class="obra__txt"><p class="mono obra__country">{e(country)}</p><h3>{e(name)}</h3><p class="mono obra__tags">{e(tags)}</p><p>{e(desc)}</p></div>
