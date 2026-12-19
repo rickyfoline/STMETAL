@@ -17,12 +17,14 @@ PHONE_ES = ('34685328793', '+34 685 328 793')
 EMAIL = 'info@stmetal.pt'
 LINKEDIN = 'https://www.linkedin.com/in/stmetal-solucoes-industriais/'
 INSTAGRAM = 'https://www.instagram.com/stmetal.servicos/'
-ADDRESS = 'R. do Cruzeiro, UBR, Portuguinho, Lt 13, 2.º Dto — 2400-441 Leiria, Portugal'
+ADDRESS = 'Rua do Cruzeiro, Lote 13, 2.º Dto., Urbanização do Portuguinho, Parceiros e Azoia, 2400-441 Leiria, Portugal'
 MAP = 'https://www.openstreetmap.org/search?query=Rua%20do%20Cruzeiro%20Portuguinho%20Leiria'
 COMPLAINTS = 'https://www.livroreclamacoes.pt/'
 # Quando houver NIF, escreva aqui (ex.: '512345678') e corra o build de novo. Vazio = a linha não aparece.
 NIF = '518 095 819'
 LEGAL_NAME = 'SUBSTANTIVA TANGENTE METALOMECANICA UNIP.LDA'
+# Responsável pelo tratamento de dados: entra no texto da privacidade, onde diz {controller}.
+CONTROLLER = f'{LEGAL_NAME} (STMetal), NIF {NIF}, {ADDRESS}'
 # Quando o domínio estiver escolhido, preencha aqui (ex.: 'https://stmetal.pt') e corra o build de novo:
 DOMAIN = 'https://stmetal.pt'
 CLIENTS = ['CAMETO', 'NEGRATIN', 'AJS', 'CO.GET', 'GTG INGENIEROS']
@@ -148,6 +150,7 @@ def footer(t, r, code):
       <li><a href="{COMPLAINTS}" target="_blank" rel="noopener">{e(t['ft_complaints'])} {NE}</a></li>
       <li><a href="{home}privacidade.html">{e(t['ft_privacy'])}</a></li>
       {nif}
+      <li>{e(ADDRESS)}</li>
     </ul>
     <div class="ftr__base mono"><span>{e(t['ft_tag'])}</span><span>© 2026 STMETAL</span></div>
     <svg class="ftr__mark" viewBox="0 0 1000 150" aria-hidden="true"><text x="0" y="132" textLength="1000" lengthAdjust="spacingAndGlyphs">STMETAL</text></svg>
@@ -318,7 +321,7 @@ def page(code, path, t):
     msgs = json.dumps({k: t[k].replace('{email}', EMAIL) for k in ('f_locked', 'f_send', 'f_subject', 'f_need', 'f_done', 'f_l_service', 'f_l_material', 'f_l_country', 'f_l_name', 'f_l_company')}, ensure_ascii=False)
 
     ld = {'@context': 'https://schema.org', '@type': 'LocalBusiness', 'name': 'STMetal', 'email': EMAIL, 'telephone': PHONE_PT[1],
-          'address': {'@type': 'PostalAddress', 'streetAddress': 'R. do Cruzeiro, UBR, Portuguinho, Lt 13, 2.º Dto', 'postalCode': '2400-441', 'addressLocality': 'Leiria', 'addressCountry': 'PT'},
+          'address': {'@type': 'PostalAddress', 'streetAddress': 'Rua do Cruzeiro, Lote 13, 2.º Dto., Urbanização do Portuguinho', 'postalCode': '2400-441', 'addressLocality': 'Leiria', 'addressCountry': 'PT'},
           'areaServed': ['PT', 'ES', 'IT'], 'sameAs': [LINKEDIN, INSTAGRAM]}
 
     h1_words = t['hero_h1'].split(' ')
@@ -503,7 +506,7 @@ def page(code, path, t):
 def privacy(code, path, t):
     r = '../' if path else ''
     home = f'{r}{path}index.html'
-    body = ''.join(f'<p>{e(p)}</p>' for p in t['pv_body'])
+    body = ''.join(f'<p>{e(p.replace("{controller}", CONTROLLER))}</p>' for p in t['pv_body'])
     body += f'<p>{e(CK[code]["pv_note"])}</p>'
     return f'''<!doctype html>
 <html lang="{t['lang']}">

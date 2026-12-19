@@ -122,7 +122,7 @@ FR = dict(
     'Ce site n’utilise ni cookies, ni outils de statistiques, ni services tiers. Les polices et les images sont servies par le site lui-même.',
     'Le formulaire de devis n’enregistre rien : il ouvre votre messagerie avec le message rédigé, qui n’est envoyé que lorsque vous le confirmez. Les boutons WhatsApp ouvrent une conversation dans l’application WhatsApp.',
     'Les données que vous nous envoyez par e-mail ou WhatsApp (nom, entreprise, coordonnées et description du projet) servent uniquement à répondre à votre demande et à préparer le devis. Vous pouvez demander à les consulter, les corriger ou les supprimer en écrivant à info@stmetal.pt.',
-    'Responsable du traitement : STMetal, Rua do Cruzeiro, Portuguinho, Leiria, Portugal.',
+    'Responsable du traitement : {controller}.',
   ],
   pv_back='Retour au site',
   credits_h='Crédits photo',

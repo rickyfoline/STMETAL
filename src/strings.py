@@ -93,7 +93,7 @@ PT = dict(
     'Este site não usa cookies, estatísticas nem ferramentas de terceiros. As fontes e as imagens são servidas pelo próprio site.',
     'O formulário de orçamento não guarda dados: abre o seu programa de e-mail com a mensagem escrita, que só é enviada quando a confirmar. Os botões de WhatsApp abrem uma conversa na aplicação WhatsApp.',
     'Os dados que nos enviar por e-mail ou WhatsApp (nome, empresa, contacto e descrição da obra) servem apenas para responder ao seu pedido e preparar o orçamento. Pode pedir a consulta, correção ou eliminação desses dados pelo e-mail info@stmetal.pt.',
-    'Responsável pelo tratamento: STMetal, Rua do Cruzeiro, Portuguinho, Leiria, Portugal.',
+    'Responsável pelo tratamento: {controller}.',
   ],
   pv_back='Voltar ao site',
 )
@@ -188,7 +188,7 @@ EN = dict(
     'This site uses no cookies, analytics or third-party tools. Fonts and images are served by the site itself.',
     'The quote form stores nothing: it opens your email program with the message written out, and it is only sent when you confirm it. The WhatsApp buttons open a chat in the WhatsApp app.',
     'The details you send us by email or WhatsApp (name, company, contact and project description) are used only to answer your request and prepare the quote. You can ask to see, correct or delete them by writing to info@stmetal.pt.',
-    'Data controller: STMetal, Rua do Cruzeiro, Portuguinho, Leiria, Portugal.',
+    'Data controller: {controller}.',
   ],
   pv_back='Back to the site',
 )
@@ -283,7 +283,7 @@ ES = dict(
     'Este sitio no usa cookies, estadísticas ni herramientas de terceros. Las fuentes y las imágenes las sirve el propio sitio.',
     'El formulario de presupuesto no guarda datos: abre su programa de correo con el mensaje escrito, que solo se envía cuando usted lo confirma. Los botones de WhatsApp abren una conversación en la aplicación WhatsApp.',
     'Los datos que nos envíe por correo o WhatsApp (nombre, empresa, contacto y descripción de la obra) solo se usan para responder a su solicitud y preparar el presupuesto. Puede pedir el acceso, la rectificación o la supresión de esos datos en info@stmetal.pt.',
-    'Responsable del tratamiento: STMetal, Rua do Cruzeiro, Portuguinho, Leiria, Portugal.',
+    'Responsable del tratamiento: {controller}.',
   ],
   pv_back='Volver al sitio',
 )
@@ -378,7 +378,7 @@ IT = dict(
     'Questo sito non usa cookie, statistiche né strumenti di terzi. Caratteri e immagini sono serviti dal sito stesso.',
     'Il modulo di preventivo non conserva dati: apre il vostro programma di posta con il messaggio scritto, che viene inviato solo quando lo confermate. I pulsanti WhatsApp aprono una chat nell’app WhatsApp.',
     'I dati che ci inviate per e-mail o WhatsApp (nome, azienda, contatto e descrizione del lavoro) servono solo a rispondere alla richiesta e a preparare il preventivo. Potete chiederne la consultazione, la rettifica o la cancellazione scrivendo a info@stmetal.pt.',
-    'Titolare del trattamento: STMetal, Rua do Cruzeiro, Portuguinho, Leiria, Portogallo.',
+    'Titolare del trattamento: {controller}.',
   ],
   pv_back='Torna al sito',
 )
