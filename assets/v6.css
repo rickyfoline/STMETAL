@@ -321,6 +321,8 @@ p + p { margin-top: 0; }
   .burger[aria-expanded=true] span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
   .nav { position: fixed; inset: 0; background: var(--ink); flex-direction: column; align-items: stretch; justify-content: center; gap: 32px; padding: 100px var(--gut) 40px; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
   .nav.is-open { opacity: 1; visibility: visible; }
+  /* backdrop-filter no cabeçalho prendia o menu fixo à altura do cabeçalho depois do scroll */
+  .hdr.is-solid { background: rgba(12, 13, 17, .97); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .nav ul { flex-direction: column; gap: 4px; }
   .nav ul a { display: block; font: 800 28px/1.2 var(--display); font-stretch: 125%; letter-spacing: 0; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .nav ul a::after { display: none; }
