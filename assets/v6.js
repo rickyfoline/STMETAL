@@ -161,7 +161,7 @@
       el.muted = true; el.loop = true; el.autoplay = true; el.preload = 'metadata';
     } else {
       el = d.createElement('img');
-      el.src = m.src; el.srcset = m.set; el.sizes = '100vw'; el.alt = title.textContent + ' (' + (cur + 1) + ')';
+      el.src = m.src; el.srcset = m.set; el.sizes = '100vw'; el.alt = title.textContent + ' — ' + ({en: 'photo', fr: 'photo'}[d.documentElement.lang.slice(0, 2)] || 'foto') + ' ' + (cur + 1);
     }
     el.width = m.w; el.height = m.h;
     stage.appendChild(el);

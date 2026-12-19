@@ -24,13 +24,26 @@ COMPLAINTS = 'https://www.livroreclamacoes.pt/'
 NIF = ''
 # Quando o domínio estiver escolhido, preencha aqui (ex.: 'https://stmetal.pt') e corra o build de novo:
 DOMAIN = 'https://stmetal.pt'
-CLIENTS = ['CAMETO', 'NEGRATIN', 'AJS', 'CO.GET']
+CLIENTS = ['CAMETO', 'NEGRATIN', 'AJS', 'CO.GET', 'GTG INGENIEROS']
 
 e = html.escape
 PATHS = dict((c, p) for c, p, _ in LANGS)
 
 
+# Imagens novas (alterações do cliente, dez. 2026). Enquanto o ficheiro novo não existir, usa-se a imagem antiga.
+FALLBACK = {'obra-cameto': 'planear', 'obra-negratin': 'tubagem', 'obra-ajs': 'hero', 'obra-coget': 'solda-inox', 'obra-gtg': 'estruturas',
+            'comp-tubagem': 'executar', 'comp-materiais': 'qualidade', 'comp-soldadura': 'solda-circular', 'comp-prefabrico': 'prefabrico',
+            'comp-caldeiraria': 'obra-vaso', 'comp-estruturas': 'manutencao', 'comp-montagem': 'montagem'}
+
+
+_AVISADOS = set()
+
+
 def img(r, name, alt, sizes, cls='', lazy=True):
+    if name not in SIZES and name in FALLBACK:
+        if name not in _AVISADOS:
+            _AVISADOS.add(name); print(f'aviso: {name} ainda não existe, a usar {FALLBACK[name]}')
+        name = FALLBACK[name]
     w0, h0 = SIZES[name]
     ws = sorted({min(640, w0), min(1024, w0), w0 if w0 <= 1600 else 1600})
     ws = [w for w in ws if os.path.exists(os.path.join(ROOT, f'assets/img/{name}-{w}.webp'))]
@@ -84,7 +97,9 @@ def head(t, r, code, page='', title=None, desc=None):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{og_img}">
 <meta property="og:locale" content="{t['og_locale']}">
-{alts}<link rel="icon" href="{r}assets/img/gear.png">
+{alts}<link rel="icon" href="{r}favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{r}assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <link rel="stylesheet" href="{r}assets/fonts-v6.css">
 <link rel="stylesheet" href="{r}assets/v6.css">'''
 
@@ -180,12 +195,12 @@ def area_obras(r, code, a, area_title):
         return '', ''
     allm, rows = [], []
     for slug, _, tx in obras:
-        title, place = tx[code]
+        title, place = tx[code] if tx else (area_title, '')
         md = obra_media(r, slug, title)
         allm += md
         m = GAL[slug]
         cb, cw, ch, cws = m['img'][m.get('cover', 0)]
-        thumb = f'<img src="{r}assets/obras/{slug}/{cb}-{cws[0]}.webp" width="{cw}" height="{ch}" alt="" loading="lazy" decoding="async">'
+        thumb = f'<img src="{r}assets/obras/{slug}/{cb}-{cws[0]}.webp" width="{cw}" height="{ch}" alt="{e(title)}" loading="lazy" decoding="async">'
         nv = len(m['vid'])
         meta = ([place] if place else []) + [gal_count(len(m['img']), u['photos'])] + ([gal_count(nv, u['videos'])] if nv else [])
         data = e(json.dumps(md, ensure_ascii=False, separators=(',', ':')))
@@ -217,7 +232,7 @@ def gallery(r, code, t):
         cb, cw, ch, cws = m['img'][m.get('cover', 0)]
         cover_set = ', '.join(f'{d}{cb}-{x}.webp {x}w' for x in cws)
         cover = (f'<img src="{d}{cb}-{cws[0]}.webp" srcset="{cover_set}" sizes="{sizes}" '
-                 f'width="{cw}" height="{ch}" alt="" loading="lazy" decoding="async">')
+                 f'width="{cw}" height="{ch}" alt="{e(title)}" loading="lazy" decoding="async">')
         nv = len(m['vid'])
         counts = gal_count(len(m['img']), u['photos']) + (f' · {gal_count(nv, u["videos"])}' if nv else '')
         data = e(json.dumps(media, ensure_ascii=False, separators=(',', ':')))
@@ -280,8 +295,10 @@ def page(code, path, t):
 
     work = []
     for i, (im, country, name, tags, desc, alt) in enumerate(t['work']):
-        kind = ['wide', 'wide wide--rev', 'half', 'half'][i]
-        sizes = '(min-width: 1000px) 760px, 100vw' if i < 2 else '(min-width: 1000px) 620px, 100vw'
+        # 2 obras em destaque + as restantes em linha de 3 (ou 2, se forem só 4)
+        n_small = len(t['work']) - 2
+        kind = ['wide', 'wide wide--rev'][i] if i < 2 else ('third' if n_small >= 3 else 'half')
+        sizes = '(min-width: 1000px) 760px, 100vw' if i < 2 else ('(min-width: 1000px) 400px, 100vw' if kind == 'third' else '(min-width: 1000px) 620px, 100vw')
         work.append(f'''<article class="obra obra--{kind}" data-r>
         <figure class="obra__img">{img(r, im, alt, sizes)}</figure>
         <div class="obra__txt"><p class="mono obra__country">{e(country)}</p><h3>{e(name)}</h3><p class="mono obra__tags">{e(tags)}</p><p>{e(desc)}</p></div>

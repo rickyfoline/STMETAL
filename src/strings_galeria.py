@@ -8,8 +8,16 @@ Para mudar a área de uma obra, troque o número e corra o build de novo.
 Os ficheiros estão em assets/obras/<slug>/ e a lista em assets/obras/manifest.json.
 """
 
-# (slug, área 1–7, {língua: (título, local)})  — local vazio = não aparece
+# (slug, área 1–7, {língua: (título, local)})  — local vazio = não aparece; None = usa o nome da área
 OBRAS = [
+    # Galerias das áreas de competência (pasta 04 das alterações do cliente). Título = nome da área (None).
+    ('comp-tubagem', 1, None),
+    ('comp-materiais', 2, None),
+    ('comp-soldadura', 3, None),
+    ('comp-prefabrico', 4, None),
+    ('comp-caldeiraria', 5, None),
+    ('comp-estruturas', 6, None),
+    ('comp-montagem', 7, None),
     ('refinaria-oleo', 1, {
         'pt': ('Refinaria de óleo animal', ''),
         'en': ('Animal oil refinery', ''),
