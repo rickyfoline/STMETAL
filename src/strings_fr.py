@@ -62,11 +62,11 @@ FR = dict(
   work_h2='Chantiers.',
   work_p='Projets et services réalisés pour des partenaires industriels.',
   work=[
-    ('obra-cameto', 'Espagne', 'Cameto', 'Soudage super duplex · Dessalement', "Soudage de collecteurs et de piquages en super duplex pour une usine de dessalement d'eau de mer, un matériau à forte exigence technique pour sa résistance à la corrosion en milieu salin.", 'Collecteur en super duplex avec piquages soudés'),
-    ('obra-negratin', 'Espagne', 'Negratin', "Tuyauterie industrielle · Système d'aspiration", "Installation de la tuyauterie du système de filtres d'aspiration d'une unité d'élevage, y compris des tronçons de grand diamètre, des coudes et des raccordements réalisés sur site.", "Tuyauterie de grand diamètre du système d'aspiration, montée sur site"),
     ('obra-ajs', 'Espagne', 'AJS', 'Tuyauterie sanitaire inox · Laitier', "Montage et soudage de tuyauterie sanitaire en acier inoxydable pour l'industrie laitière, raccordée aux vannes de process et finie selon les exigences d'hygiène alimentaire.", "Tuyauterie sanitaire inox avec vannes de process pour l'industrie laitière"),
+    ('obra-cameto', 'Espagne', 'Cameto', 'Soudage super duplex · Dessalement', "Soudage de collecteurs et de piquages en super duplex pour une usine de dessalement d'eau de mer, un matériau à forte exigence technique pour sa résistance à la corrosion en milieu salin.", 'Collecteur en super duplex avec piquages soudés'),
     ('obra-coget', 'Italie', 'Co.Get', "Réseaux d'eau et d'assainissement · Tuyauterie", "Montage et soudage de tuyauterie pour les réseaux urbains d'adduction d'eau et d'assainissement en Italie, y compris les conduites principales et les piquages réalisés sur site.", "Tuyauterie avec piquages pour réseau urbain d'eau et d'assainissement"),
     ('obra-gtg', 'Espagne', 'GTG Ingenieros', 'Sécurité industrielle · Sécurité des machines', 'Installation et mise en conformité de systèmes de sécurité sur des machines et équipements industriels, y compris des protecteurs et des clôtures de protection sur les lignes de production, conformément aux exigences de sécurité applicables.', 'Protections de sécurité sur une ligne de production industrielle'),
+    ('obra-negratin', 'Espagne', 'Negratin', "Tuyauterie industrielle · Système d'aspiration", "Installation de la tuyauterie du système de filtres d'aspiration d'une unité d'élevage, y compris des tronçons de grand diamètre, des coudes et des raccordements réalisés sur site.", "Tuyauterie de grand diamètre du système d'aspiration, montée sur site"),
   ],
   clients_h='Clients et partenaires',
   clients_p='Une confiance bâtie sur l’expérience industrielle.',

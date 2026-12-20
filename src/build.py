@@ -27,7 +27,7 @@ LEGAL_NAME = 'SUBSTANTIVA TANGENTE METALOMECANICA UNIP.LDA'
 CONTROLLER = f'{LEGAL_NAME} (STMetal), NIF {NIF}, {ADDRESS}'
 # Quando o domínio estiver escolhido, preencha aqui (ex.: 'https://stmetal.pt') e corra o build de novo:
 DOMAIN = 'https://stmetal.pt'
-CLIENTS = ['CAMETO', 'NEGRATIN', 'AJS', 'CO.GET', 'GTG INGENIEROS']
+CLIENTS = ['AJS', 'CAMETO', 'CO.GET', 'GTG INGENIEROS', 'NEGRATIN']
 
 e = html.escape
 PATHS = dict((c, p) for c, p, _ in LANGS)
